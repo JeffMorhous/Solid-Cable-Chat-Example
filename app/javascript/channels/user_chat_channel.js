@@ -1,4 +1,4 @@
-import consumer from "./consumer";
+import consumer from "channels/consumer";
 
 const userChatChannel = consumer.subscriptions.create("UserChatChannel", {
   connected() {
@@ -20,7 +20,9 @@ const userChatChannel = consumer.subscriptions.create("UserChatChannel", {
 });
 
 function sendMessage(content) {
-  userChatChannel.perform("speak", { content: content });
+  userChatChannel.perform("talk", { content: content });
 }
 
 export { sendMessage };
+
+window.sendMessage = sendMessage;
